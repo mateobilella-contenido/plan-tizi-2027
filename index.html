@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan Tizi 2027</title>
+<meta name="claude:search" content="Mapa mental interactivo y animado de un plan de negocio y contenido de enero a julio 2027 para una entrenadora fitness. Un cerebro rosa en el centro conecta los frentes de trabajo; al tocar cada rama se abre en grande una escena animada que lo explica: calendario de reels, viaje de origen, embudo de ventas, butacas de un evento y más. Incluye calendario mes a mes, proyección de facturación, riesgos y decisiones pendientes. Borrador de estrategia, estilo roadmap o mind map en rosa claro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;600;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#FFF6F8,#21101a);
+--card:light-dark(#ffffff,#311826);
+--tint:light-dark(#FDE6EC,#2a1420);
+--ink:light-dark(#3F2D36,#FBEEF0);
+--soft:light-dark(#7A6670,#d9bfc8);
+--wine:light-dark(#4A2232,#f8d9df);
+--deep:light-dark(#B9606F,#ee9fac);
+--mid:light-dark(#E59AA7,#c96f7e);
+--rose:light-dark(#F7C6D0,#6a3349);
+--blush:light-dark(#FCE3E9,#3b1d2c);
+--line:light-dark(#F6D2DA,#5a2d40);
+--h:"League Spartan",system-ui,sans-serif;
+--s:"Instrument Serif",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body.lock{overflow:hidden}
+h1,h2,h3{font-family:var(--h);color:var(--wine);line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4vw,46px);font-weight:700}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+em{font-family:var(--s);font-style:italic;font-size:1.12em;color:var(--deep)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible+span{outline:3px solid var(--deep);outline-offset:3px}
+svg.ic{width:1em;height:1em;fill:currentColor;flex:none}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.scroll{overflow-x:auto}
+.tint{background:var(--tint)}
+.note{font-size:14px;color:var(--soft);margin-top:12px}
+.lead2{font-size:17px;max-width:680px;margin-top:10px;color:var(--soft)}
+
+/* animaciones base: el estado final es el visible */
+.up{animation:up .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+.pp{animation:pp .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d,0s)}
+@keyframes pp{from{opacity:0;transform:scale(0)}}
+.gy{transform-origin:bottom;animation:gy 1.1s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes gy{from{transform:scaleY(0)}}
+.gx{transform-origin:left;animation:gx 1.2s cubic-bezier(.3,0,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes gx{from{transform:scaleX(0)}}
+
+/* borrador */
+.draft{position:sticky;top:0;z-index:20;background:#FAD7DF;color:#4A2232;font-size:14px;padding:9px max(5vw,16px);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.draft b{font-family:var(--h);font-weight:700;font-size:15px;background:#B9606F;color:#fff;border-radius:99px;padding:3px 12px 1px}
+.stamp{display:inline-block;font-family:var(--h);font-weight:800;color:var(--deep);border:3px solid var(--deep);border-radius:10px;padding:6px 12px 2px;transform:rotate(-6deg);font-size:15px;animation:stamp 1s .5s both}
+@keyframes stamp{from{transform:rotate(-6deg) scale(1.8);opacity:0}}
+
+/* hero */
+.hero{padding-top:clamp(28px,4vw,48px);padding-bottom:20px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(44px,7vw,84px);font-weight:800;letter-spacing:-.02em}
+.hero .sub{font-family:var(--s);font-style:italic;font-size:clamp(22px,2.6vw,30px);color:var(--deep);margin-top:6px}
+.hero .top{display:flex;gap:18px 28px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.hero .vis{max-width:600px;font-size:17px;color:var(--soft);margin-top:16px}
+.hero .vis strong{color:var(--wine)}
+.blob{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,var(--rose) 0,transparent 70%);opacity:.55;animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(60px,40px) scale(1.15)}}
+
+/* mapa */
+.map{position:relative;width:100%;height:640px;margin-top:18px;border-radius:32px;background:radial-gradient(ellipse at center,var(--card) 0,var(--blush) 55%,transparent 78%)}
+.map>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ln{fill:none;stroke:var(--mid);stroke-width:2.5;stroke-linecap:round;opacity:.7;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s cubic-bezier(.6,0,.2,1) forwards;transition:stroke .3s,stroke-width .3s}
+.ln.baja{stroke-dasharray:.02 .02;animation:none;stroke-dashoffset:0}
+.static .ln{animation:none;stroke-dashoffset:0}
+.ln.on{stroke:var(--deep);stroke-width:4;opacity:1}
+@keyframes draw{to{stroke-dashoffset:0}}
+.pulse{fill:var(--deep)}
+.node{position:absolute;transform:translate(-50%,-50%);border:0;background:none;padding:0;width:150px;animation:pop .6s cubic-bezier(.3,1.6,.5,1) both}
+.node>span{display:flex;gap:10px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:10px 12px;text-align:left;box-shadow:0 10px 24px -14px #B9606F88;animation:float 6s ease-in-out infinite;transition:border-color .25s,background .25s,transform .25s}
+.node:hover>span{border-color:var(--mid);transform:scale(1.06)}
+.node .ico{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:20px;color:#fff}
+.node b{display:block;font-family:var(--h);font-weight:700;font-size:17px;line-height:1.05;color:var(--wine)}
+.node i{display:block;font-style:normal;font-size:13px;color:var(--soft);margin-top:3px;line-height:1.25}
+.node.on>span{background:var(--deep);border-color:var(--deep)}
+.node.on b,.node.on i{color:#fff}
+.node.baja>span{border-style:dashed}
+@keyframes pop{from{opacity:0;transform:translate(-50%,-50%) scale(.4)}}
+@keyframes float{50%{translate:0 -6px}}
+.brain{position:absolute;transform:translate(-50%,-50%);border:0;background:none;padding:0;z-index:2}
+.brain>svg{width:100%;height:auto;overflow:visible;animation:beat 3.2s ease-in-out infinite;display:block}
+.brain .lbl{position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);white-space:nowrap;font-family:var(--h);font-weight:800;font-size:18px;color:var(--wine)}
+.ring{position:absolute;inset:-6%;border-radius:50%;border:2px solid var(--mid);opacity:0;animation:ring 3.2s ease-out infinite}
+.ring+.ring{animation-delay:1.6s}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.05)}24%{transform:scale(.99)}36%{transform:scale(1.03)}}
+@keyframes ring{from{transform:scale(.8);opacity:.7}to{transform:scale(1.5);opacity:0}}
+.hint{font-size:14px;color:var(--soft);text-align:center;margin-top:8px;display:flex;gap:6px 12px;justify-content:center;flex-wrap:wrap;align-items:center}
+.pill{font-size:13px;font-weight:600;border-radius:99px;padding:4px 11px;background:var(--card);color:var(--wine);display:inline-flex;align-items:center;gap:6px}
+.pill .dot{width:10px;height:10px;border-radius:50%}
+.pr-alta{background:#B9606F}.pr-media{background:#E59AA7}.pr-sost{background:#8C4A5E}.pr-base{background:#F7C6D0}.pr-baja{background:#fff;box-shadow:inset 0 0 0 2px #E59AA7}
+.pr-base{color:#8C4A5E!important}.pr-baja{color:#E59AA7!important}
+
+/* modal */
+.ov{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:12px;background:#4A223255}
+.ov[hidden]{display:none}
+.ov.show{animation:fade .3s both}
+@keyframes fade{from{opacity:0}}
+.dlg{position:relative;width:min(1200px,100%);max-height:100%;overflow:auto;background:var(--card);border-radius:32px;box-shadow:0 40px 90px -30px #4A2232aa;display:grid;grid-template-columns:minmax(0,1fr)}
+.ov.show .dlg{animation:zoom .55s cubic-bezier(.2,.9,.25,1.05) both}
+@keyframes zoom{from{opacity:0;transform:scale(.15)}}
+@media(min-width:960px){.dlg{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);height:min(780px,100%)}.dlg .txt{overflow:auto}}
+.dlg .stagev{background:linear-gradient(160deg,var(--blush),var(--tint));padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:18px;min-height:420px}
+.dlg .txt{padding:clamp(20px,3vw,34px)}
+.dlg .ttl{display:flex;gap:14px;align-items:center}
+.dlg .ttl .ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:28px;color:#fff;flex:none}
+.dlg h3.big{font-size:clamp(30px,3.4vw,42px);font-weight:800}
+.dlg .kick{font-family:var(--s);font-style:italic;font-size:22px;color:var(--deep)}
+.ctrl{position:sticky;top:0;z-index:3;display:flex;justify-content:flex-end;gap:8px;padding:12px 12px 0;grid-column:1/-1;margin-bottom:-56px;pointer-events:none}
+.ctrl button{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--wine);box-shadow:0 6px 16px -8px #4A223288;font-size:20px;display:grid;place-items:center}
+.ctrl button:hover{background:var(--deep);color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.meta .pill{background:var(--tint)}
+.txt .lead{font-size:17px;margin-bottom:6px}
+.txt h4{font-family:var(--h);font-size:16px;font-weight:700;color:var(--deep);margin:18px 0 6px}
+.txt ul{margin:0;padding:0;list-style:none}
+.txt li{padding:6px 0 6px 20px;position:relative;border-top:1px solid var(--line);font-size:15px}
+.txt li:first-child{border-top:0}
+.txt li::before{content:"";position:absolute;left:2px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--mid)}
+.falta{margin-top:20px;background:var(--tint);border-radius:18px;padding:14px 16px;border:2px dashed var(--mid)}
+.falta h4{margin-top:0}
+
+/* piezas de escena */
+.cap{font-family:var(--h);font-weight:700;font-size:15px;color:var(--deep)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 12px;color:var(--wine)}
+.chip.hot{background:var(--deep);color:#fff;border-color:var(--deep)}
+.scard{background:var(--card);border-radius:22px;padding:16px;box-shadow:0 12px 30px -20px #B9606F99}
+.grid2s{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.stairs{display:flex;align-items:flex-end;gap:8px;height:300px}
+.stairs>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.stairs .col{height:var(--h);border-radius:16px 16px 6px 6px;background:linear-gradient(180deg,var(--mid),var(--rose));padding:10px 8px;color:#4A2232;display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.2}
+.stairs .col b{font-family:var(--h);font-size:16px}
+@media(max-width:600px){.stairs{flex-direction:column;height:auto;gap:6px}.stairs>div{height:auto}.stairs .col{height:auto;width:var(--h);min-width:62%;flex-direction:row;flex-wrap:wrap;gap:2px 10px;transform-origin:left;animation-name:gx;border-radius:6px 16px 16px 6px}}
+.stairs .last .col{background:linear-gradient(180deg,#B9606F,#E59AA7);color:#fff}
+.eq{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-family:var(--h);font-weight:700;font-size:clamp(20px,2.4vw,28px);color:var(--wine)}
+.eq span.t{background:var(--card);border-radius:16px;padding:8px 16px 5px}
+.eq span.t.n{background:var(--deep);color:#fff}
+.temple{display:grid;gap:8px}
+.roof{background:var(--wine);color:#fff;border-radius:18px 18px 8px 8px;text-align:center;font-family:var(--h);font-weight:700;padding:10px 8px 7px;font-size:18px}
+.pillars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;height:210px}
+.pillar{border-radius:10px;background:var(--card);border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px 4px;text-align:center;font-size:13px;font-weight:600;color:var(--wine);position:relative}
+.pillar svg{font-size:30px;color:var(--deep)}
+.pillar.n{background:var(--deep);border-color:var(--deep);color:#fff}
+.pillar.n svg{color:#fff}
+.pillar .new{position:absolute;top:-10px;background:#fff;color:var(--deep);border-radius:99px;font-size:12px;padding:1px 8px;box-shadow:0 2px 8px #B9606F44}
+.base{background:var(--rose);color:#4A2232;border-radius:8px 8px 18px 18px;text-align:center;font-weight:600;padding:9px 8px;font-size:14px}
+.av{width:64px;height:64px;flex:none}
+.persona{display:flex;flex-direction:column;gap:10px}
+.persona .hd{display:flex;gap:12px;align-items:center}
+.persona .hd b{font-family:var(--h);font-size:19px;color:var(--wine);display:block;line-height:1.1}
+.meter{height:12px;border-radius:99px;background:var(--tint);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--rose),var(--deep))}
+.prod{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--wine);font-size:15px}
+.prod::before{content:"→";color:var(--deep);font-weight:700}
+.q{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--deep);color:#fff;font-weight:700;animation:qp 1.6s ease-in-out infinite}
+@keyframes qp{50%{transform:scale(1.18)}}
+.quote{font-family:var(--s);font-style:italic;font-size:clamp(22px,2.4vw,28px);line-height:1.2;color:var(--wine)}
+.bub{display:flex;flex-wrap:wrap;gap:8px}
+.bub span{background:var(--card);border-radius:16px 16px 16px 4px;padding:6px 12px;font-size:14px;color:var(--soft);animation:up .6s both,float 5s ease-in-out infinite;animation-delay:var(--d),calc(var(--d) * -3)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.cal .dh{font-size:12px;text-align:center;color:var(--soft);font-weight:600}
+.cal .day{background:var(--card);border-radius:8px;padding:4px;min-height:48px;display:flex;flex-direction:column;gap:3px}
+.cal .day small{font-size:11px;color:var(--soft);line-height:1}
+.cal .rl{display:flex;gap:3px;flex:1}
+.cal .rl i{flex:1;border-radius:4px;min-height:22px;position:relative}
+.cal .rl i::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-30%,-50%);border:4px solid transparent;border-left:6px solid #fff;border-right:0}
+.cal .rl .v{background:#B9606F}.cal .rl .s{background:#F2A9B7}
+.cnt{font-family:var(--h);font-weight:800;font-size:clamp(40px,5vw,60px);color:var(--deep);line-height:1}
+.flow{display:grid;gap:8px;position:relative}
+.flow>div{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:16px;padding:10px 14px;font-size:15px}
+.flow>div b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--rose);color:#4A2232;font-family:var(--h);padding-top:3px}
+.flow>div.lit b{animation:lit 5s infinite;animation-delay:var(--l)}
+@keyframes lit{0%,18%{background:#B9606F;color:#fff;transform:scale(1.15)}22%,100%{background:var(--rose)}}
+.player{aspect-ratio:16/9;border-radius:22px;background:linear-gradient(135deg,#F7C6D0,#B9606F 70%,#8C4A5E);position:relative;overflow:hidden;display:grid;place-items:center;color:#fff}
+.player .pb{width:76px;height:76px;border-radius:50%;background:#fff;color:#B9606F;display:grid;place-items:center;font-size:36px;animation:qp 1.8s ease-in-out infinite}
+.player .tt{position:absolute;left:18px;bottom:30px;font-family:var(--h);font-weight:700;font-size:clamp(18px,2.2vw,26px);text-shadow:0 2px 10px #4A223266}
+.player .bar{position:absolute;left:18px;right:18px;bottom:14px;height:6px;border-radius:99px;background:#ffffff55;overflow:hidden}
+.player .bar i{display:block;height:100%;width:100%;background:#fff;transform-origin:left;animation:gx 6s linear infinite}
+.reels{display:flex;gap:10px;justify-content:center}
+.reel{width:min(22%,110px);aspect-ratio:9/16;border-radius:14px;background:linear-gradient(180deg,#E59AA7,#B9606F);display:grid;place-items:center;color:#fff;font-size:24px;box-shadow:0 10px 20px -12px #4A2232}
+.reel:nth-child(1){--r:-8deg}.reel:nth-child(2){--r:-3deg}.reel:nth-child(3){--r:3deg}.reel:nth-child(4){--r:8deg}
+.reel{transform:rotate(var(--r));animation:fan .7s cubic-bezier(.3,1.5,.5,1) both;animation-delay:var(--d)}
+@keyframes fan{from{opacity:0;transform:translateY(-80px) scale(.3) rotate(0)}}
+.split{text-align:center;color:var(--deep);font-weight:600;font-size:15px}
+.ytm{display:grid;grid-template-columns:70px minmax(0,1fr);gap:8px 12px;align-items:center;font-size:14px}
+.ytm b{font-family:var(--h);color:var(--wine);font-size:16px}
+.ytm .ps{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.ytm .ps i{width:26px;height:18px;border-radius:5px;background:#B9606F;display:grid;place-items:center;color:#fff;font-size:11px}
+.ytm .ps i.r{background:transparent;box-shadow:inset 0 0 0 2px #E59AA7;color:#E59AA7}
+.price{display:grid;gap:10px}
+.price .lab{display:flex;justify-content:space-between;gap:8px;font-size:15px;color:var(--wine);margin-bottom:4px}
+.price .lab b{font-family:var(--h)}
+.ptrack{height:26px;border-radius:99px;background:var(--card);overflow:hidden}
+.ptrack i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#E59AA7,#B9606F)}
+.ptrack i.dash{background:repeating-linear-gradient(-45deg,#B9606F 0 8px,#E59AA7 8px 16px)}
+.road{position:relative;display:flex;justify-content:space-between;padding-top:30px}
+.road::before{content:"";position:absolute;left:12px;right:12px;top:41px;height:4px;border-radius:9px;background:var(--rose)}
+.road .st{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;width:13%;text-align:center;font-size:12px;line-height:1.2;color:var(--soft)}
+.road .st::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--card);border:4px solid var(--mid);z-index:1}
+.road .st b{font-family:var(--h);color:var(--wine);font-size:14px}
+.road .st.k::before{background:var(--deep);border-color:var(--deep)}
+.road .mk{position:absolute;top:0;left:12px;font-size:26px;color:var(--deep);animation:walk 5s cubic-bezier(.5,0,.5,1) infinite;transform:translateX(-50%)}
+@keyframes walk{0%{left:3%}80%,100%{left:95%}}
+.seats{display:flex;flex-wrap:wrap;gap:6px}
+.seats i{width:22px;height:22px;border-radius:7px 7px 4px 4px;background:var(--deep)}
+.seats i.o{background:transparent;box-shadow:inset 0 0 0 2px var(--mid)}
+.qs{display:flex;flex-wrap:wrap;gap:10px}
+.qs span{display:flex;gap:8px;align-items:center;background:var(--card);border-radius:99px;padding:5px 14px 5px 5px;font-weight:600;color:var(--wine)}
+svg.scene{width:100%;height:auto;display:block;overflow:visible}
+.seat{transform-box:fill-box;transform-origin:center;animation:pp .4s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d)}
+.spot{animation:spot 3s ease-in-out infinite}
+@keyframes spot{50%{opacity:.45}}
+.drop{animation:drop 3.2s linear infinite;animation-delay:var(--d)}
+@keyframes drop{0%{transform:translateY(0);opacity:0}8%{opacity:1}85%{opacity:1}100%{transform:translateY(290px);opacity:0}}
+.gauge{position:relative;height:34px;border-radius:99px;overflow:hidden;display:flex}
+.gauge i{height:100%}
+.gl{position:relative;height:44px;font-size:13px;color:var(--soft)}
+.gl span{position:absolute;top:4px;transform:translateX(-50%);white-space:nowrap;text-align:center;line-height:1.2}
+.gl b{color:var(--wine);font-family:var(--h);font-size:15px}
+.cpa{position:absolute;top:-6px;width:4px;height:46px;background:var(--wine);border-radius:4px;animation:cpa 4s ease-in-out infinite alternate}
+@keyframes cpa{from{left:20%}to{left:58%}}
+.pcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pcards div{background:var(--card);border-radius:16px;padding:12px 10px;font-size:13px;color:var(--soft);line-height:1.3}
+.pcards b{display:block;font-family:var(--h);color:var(--wine);font-size:16px;margin-bottom:4px}
+.pcards .pr{font-family:var(--h);font-weight:700;color:var(--deep);font-size:18px;margin-top:6px;display:block}
+.pausebig{width:140px;height:140px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:64px;color:var(--mid);margin:10px auto;box-shadow:0 0 0 12px var(--rose);animation:qp 3s ease-in-out infinite}
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.strip span{background:var(--card);border-radius:12px;padding:10px 2px;text-align:center;font-family:var(--h);font-weight:600;color:var(--soft);font-size:14px}
+.strip span.k{background:var(--deep);color:#fff}
+.trip text{font-family:var(--h);font-weight:700;fill:var(--wine)}
+.tlist{display:grid;gap:8px}
+.tlist div{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.tlist b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-family:var(--h);padding-top:3px}
+
+/* hoy vs 2027 */
+.shift{display:grid;gap:10px;margin-top:26px}
+.row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) 40px minmax(0,1.4fr);align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:14px 18px}
+.row .k{font-family:var(--h);font-weight:700;color:var(--wine);font-size:17px}
+.row .a{color:var(--soft)}
+.row .b{font-weight:600;color:var(--wine)}
+.arrow{height:2px;background:var(--mid);position:relative}
+.arrow::after{content:"";position:absolute;right:-2px;top:-5px;border:6px solid transparent;border-left:9px solid var(--mid);border-right:0}
+.arrow::before{content:"";position:absolute;left:0;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--deep);animation:run 2.4s ease-in-out infinite}
+@keyframes run{to{transform:translateX(30px);opacity:0}}
+@media(max-width:700px){.row{grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr)}.row .k{grid-column:1/-1}}
+
+/* calendario */
+.months{display:flex;gap:8px;margin-top:24px;padding-bottom:6px}
+.mo{flex:1 0 110px;border:2px solid var(--line);background:var(--card);border-radius:18px;padding:12px;text-align:left;min-height:44px;transition:background .25s,border-color .25s}
+.mo b{display:block;font-family:var(--h);font-size:20px;font-weight:700;color:var(--wine)}
+.mo span{font-size:13px;color:var(--soft)}
+.mo.on{background:var(--deep);border-color:var(--deep)}
+.mo.on b,.mo.on span{color:#fff}
+.mo:hover{border-color:var(--mid)}
+.mdet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:14px}
+.mdet>div{background:var(--card);border-radius:18px;padding:16px}
+.mdet h4{font-family:var(--h);font-size:15px;font-weight:600;color:var(--deep);margin:0 0 6px}
+.mdet .hito{background:var(--rose)}
+.mdet .hito h4{color:var(--wine)}
+.vol{margin-top:22px;display:grid;gap:10px}
+.vr{display:grid;grid-template-columns:90px minmax(0,1fr) 110px;align-items:center;gap:12px;font-size:15px}
+.vr .m{font-family:var(--h);font-weight:700;font-size:17px;color:var(--wine)}
+.vbar{display:flex;height:26px;border-radius:99px;overflow:hidden;background:var(--card)}
+.vbar i{display:block;height:100%}
+.vbar .v{background:#B9606F}.vbar .s{background:#F2A9B7}
+.yt{display:flex;gap:4px;align-items:center}
+.yt i{width:20px;height:14px;border-radius:4px;background:#B9606F;position:relative}
+.yt i::after{content:"";position:absolute;left:8px;top:3px;border:4px solid transparent;border-left:6px solid #fff;border-right:0}
+.yt i.r{background:transparent;box-shadow:inset 0 0 0 2px #E59AA7}
+.yt i.r::after{border-left-color:#E59AA7}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin-top:14px;color:var(--soft)}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+@media(max-width:560px){.vr{grid-template-columns:52px minmax(0,1fr) 72px;font-size:13px}.vr .m{font-size:15px}}
+
+/* proyección */
+.proj{display:grid;gap:22px;margin-top:26px}
+@media(min-width:900px){.proj{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+.bigN{font-family:var(--h);font-weight:800;font-size:clamp(42px,6vw,72px);color:var(--deep);line-height:1}
+.prj{display:grid;gap:14px}
+.prj .lab{display:flex;justify-content:space-between;gap:10px;font-size:15px;margin-bottom:5px}
+.prj .lab b{font-family:var(--h);font-size:17px;color:var(--wine)}
+.track{position:relative;height:30px;background:var(--card);border-radius:99px;border:1px solid var(--line)}
+.track i{position:absolute;top:3px;bottom:3px;border-radius:99px;background:linear-gradient(90deg,#F2A9B7,#B9606F)}
+.track.tot i{background:linear-gradient(90deg,#B9606F,#8C4A5E)}
+.track.na i{background:none;border:2px dashed var(--mid)}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+.card{background:var(--card);border-radius:22px;padding:20px}
+.card ul{margin:8px 0 0;padding-left:18px}
+.card li{margin:6px 0}
+
+/* riesgos */
+.grid2{display:grid;gap:22px;margin-top:26px}
+@media(min-width:900px){.grid2{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.risk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:18px;overflow:hidden;margin-bottom:8px;font-size:15px}
+.risk div{padding:12px 14px}
+.risk div:first-child{background:var(--rose);color:var(--wine);font-weight:600}
+.risk div:last-child{background:var(--card)}
+.ask{counter-reset:a;list-style:none;padding:0;margin:12px 0 0}
+.ask li{background:var(--card);border-radius:18px;padding:14px 16px 14px 56px;position:relative;margin-bottom:8px}
+.ask li::before{counter-increment:a;content:counter(a);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--deep);color:#fff;font-family:var(--h);font-weight:700;display:grid;place-items:center;padding-top:3px}
+
+/* decisiones */
+.decs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin-top:22px}
+.dec{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:18px;padding:14px 16px;cursor:pointer;min-height:44px;transition:background .25s}
+.dec input{position:absolute;opacity:0}
+.dec span.box{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--mid);display:grid;place-items:center;transition:background .2s}
+.dec span.box::after{content:"";width:10px;height:6px;border:solid #fff;border-width:0 0 3px 3px;transform:rotate(-45deg) scale(0);margin-top:-3px;transition:transform .2s}
+.dec input:checked+span.box{background:#B9606F;border-color:#B9606F}
+.dec input:checked+span.box::after{transform:rotate(-45deg) scale(1)}
+.dec:has(input:checked){background:var(--rose)}
+.dec:has(input:checked) .t{text-decoration:line-through;opacity:.75}
+.prog{margin-top:18px;display:flex;gap:12px;align-items:center;font-size:15px}
+.prog .vbar{flex:1;max-width:340px}
+.prog .vbar i{background:#B9606F;transition:width .4s}
+footer .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ln{stroke-dashoffset:0}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="draft" role="note"><b>Borrador</b> Propuesta para la reunión de Mateo con Tizi. Todavía no está aprobada por ella: números, fechas y nombres se van a ajustar.</div>
+
+<header class="band hero">
+  <div class="blob" style="width:520px;height:520px;right:-140px;top:-180px"></div>
+  <div class="blob" style="width:380px;height:380px;left:-160px;top:300px;animation-delay:-6s"></div>
+  <div class="wrap" style="position:relative">
+    <div class="top">
+      <div>
+        <h1>Plan Tizi 2027</h1>
+        <p class="sub">el mapa de enero a julio</p>
+      </div>
+      <span class="stamp">Borrador · dic 2026</span>
+    </div>
+    <p class="vis">De <strong>“la entrenadora que vende dos retos”</strong> a <strong>la referente número 1 de fitness y feminidad para mujeres en Argentina</strong>. Tocá el cerebro o cualquier rama: se abre en grande.</p>
+    <div class="map" id="map" aria-label="Mapa mental del plan">
+      <svg id="wires" aria-hidden="true"></svg>
+    </div>
+    <p class="hint">Prioridad de cada rama: <span class="pill"><span class="dot pr-alta"></span>Alta</span><span class="pill"><span class="dot pr-media"></span>Media</span><span class="pill"><span class="dot pr-sost"></span>Se sostiene</span><span class="pill"><span class="dot pr-base"></span>La base</span><span class="pill"><span class="dot pr-baja"></span>Plan B</span></p>
+  </div>
+</header>
+
+<div class="ov" id="ov" hidden>
+  <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dt">
+    <div class="ctrl"><button id="prev" aria-label="Rama anterior">‹</button><button id="next" aria-label="Rama siguiente">›</button><button id="close" aria-label="Cerrar">✕</button></div>
+    <div class="stagev" id="sv"></div>
+    <div class="txt" id="tx"></div>
+  </div>
+</div>
+
+<section class="band tint" id="hoy">
+  <div class="wrap">
+    <h2>Tres cosas cambian <em>a la vez</em></h2>
+    <p class="lead2">Hoy casi toda la facturación sale de dos productos de ticket bajo vendidos con pauta. Si la pauta se encarece o un reto se agota, la facturación cae. El plan ataca esa dependencia con contenido orgánico, un canal nuevo y un producto de más valor.</p>
+    <div class="shift" id="shift"></div>
+  </div>
+</section>
+
+<section class="band" id="calendario">
+  <div class="wrap">
+    <h2>Mes a mes, <em>un foco por mes</em></h2>
+    <p class="lead2">Primero el sistema de contenido, después YouTube, después el ticket alto y por último el presencial.</p>
+    <div class="months scroll" id="months" role="tablist" aria-label="Meses"></div>
+    <div class="mdet" id="mdet"></div>
+    <h3 style="margin-top:44px">Ritmo de subida del contenido</h3>
+    <p class="note">El volumen completo llega en marzo o abril, no en enero: arrancar de golpe con 40 reels y 4 videos es la forma más rápida de que el sistema se caiga en febrero.</p>
+    <div class="vol" id="vol"></div>
+    <div class="legend"><span><i style="background:#B9606F"></i>Reels de valor</span><span><i style="background:#F2A9B7"></i>Reels de venta</span><span><i style="background:#B9606F"></i>YouTube publicado</span><span><i style="box-shadow:inset 0 0 0 2px #E59AA7"></i>Grabado, sin publicar</span></div>
+    <p class="note">Marzo: la tabla de ritmo dice 30 a 35 reels y el calendario dice 30 a 40. Hay que unificar.</p>
+  </div>
+</section>
+
+<section class="band tint" id="plata">
+  <div class="wrap">
+    <h2>Lo que podría facturar <em>el semestre</em></h2>
+    <div class="proj">
+      <div>
+        <div class="bigN">USD 71.000 a 114.000</div>
+        <p class="note" style="margin-bottom:22px">Enero a julio, si los ebooks sostienen el nivel de hoy y el ticket alto vende dos camadas. Son supuestos para discutir, no un pronóstico.</p>
+        <div class="prj" id="proj"></div>
+        <div class="axis" style="margin-top:6px"><span>0</span><span>USD 60.000</span><span>USD 120.000</span></div>
+      </div>
+      <div class="card">
+        <h3>Tres aclaraciones</h3>
+        <ul>
+          <li>Es facturación, no ganancia: falta restar pauta, comisiones y costos de producción.</li>
+          <li>A USD 1.000 en vez de 500, el ticket alto duplica su línea, pero probablemente con menos cupos vendidos.</li>
+          <li>El contenido orgánico debería bajar el costo por compra de los ebooks, pero ese efecto no está sumado acá.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="riesgos">
+  <div class="wrap">
+    <h2>Qué le pedimos a Tizi <em>y qué puede fallar</em></h2>
+    <p class="lead2">Tiempo ordenado, no más horas sueltas.</p>
+    <div class="grid2">
+      <div><h3>Riesgos y cómo los cubrimos</h3><div id="risks" style="margin-top:12px"></div></div>
+      <div><h3>Lo que le pedimos</h3>
+        <ol class="ask">
+          <li>Jornadas de grabación fijas en el mes, con día y horario que no se mueven.</li>
+          <li>Una reunión semanal de 30 minutos para revisar números y lo que viene.</li>
+          <li>Abrirse a mostrar más de su vida y su lado femenino, con los límites que ella ponga.</li>
+          <li>Su mirada para diseñar el ticket alto: qué quiere enseñar y a cuántas chicas puede acompañar bien.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band tint" id="decisiones">
+  <div class="wrap">
+    <h2>Decisiones para cerrar <em>el miércoles</em></h2>
+    <p class="lead2">Tildalas a medida que las cierren en la reunión (quedan guardadas solo en este navegador).</p>
+    <div class="decs" id="decs"></div>
+    <div class="prog"><div class="vbar"><i id="pbar" style="width:0"></i></div><span id="ptxt"></span></div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <span class="stamp" style="animation:none">Borrador</span>
+    <p class="note" style="margin:0;max-width:760px">Documento de trabajo armado por Mateo (Growth Partner) en diciembre de 2026. Es una propuesta para conversar con Tizi: nada de esto está aprobado todavía y se va a ir ajustando.</p>
+  </div>
+</footer>
+
+<script>
+{
+const I={
+brain:'M12 3a4 4 0 0 0-4 3.5A3.5 3.5 0 0 0 5 10a3.5 3.5 0 0 0 1 6 4 4 0 0 0 6 3.5A4 4 0 0 0 18 16a3.5 3.5 0 0 0 1-6 3.5 3.5 0 0 0-3-3.5A4 4 0 0 0 12 3z',
+bag:'M9 3h6v3h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4zm2 1.5V6h2V4.5z',
+flower:'M12 9.5a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6zM6.5 15a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm11 0a3 3 0 1 1 0-6 3 3 0 0 1 0 6zM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+people:'M8 11a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7zm8 1a3 3 0 1 1 0-6 3 3 0 0 1 0 6zM1 20c.5-4.5 3.5-7 7-7s6.5 2.5 7 7zm15.5 0c-.2-2.6-1.2-4.7-2.8-6 .7-.3 1.5-.5 2.3-.5 3 0 5.5 2.2 6 6.5z',
+phone:'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v13h10V5zm3 14.5h4v1h-4z',
+play:'M3 6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zm7 2.5v7l6-3.5z',
+gem:'M6 3h12l4 6-10 12L2 9zm1 2-2.2 3.3h4.4zm10 0-2.2 3.3h4.4zM12 5.5 9.8 8.3h4.4zM5 10.3l5.5 6.6-2-6.6zm14 0h-3.5l-2 6.6z',
+mic:'M12 2a3.5 3.5 0 0 1 3.5 3.5v6a3.5 3.5 0 0 1-7 0v-6A3.5 3.5 0 0 1 12 2zM5 11h2a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.9V21h3v2H8v-2h3v-3.1A7 7 0 0 1 5 11z',
+cart:'M2 3h3l2.5 11h11L21 6H7.2L6.6 3zM9 17a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm9 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4z',
+pause:'M7 4h4v16H7zM13 4h4v16h-4z',
+dumb:'M2 10h2v4H2zM5 7h3v10H5zM16 7h3v10h-3zM20 10h2v4h-2zM8 11h8v2H8z',
+apple:'M12 7c-2-2-7-1-7 5 0 5 3 9 5 9 1 0 1.5-.6 2-.6s1 .6 2 .6c2 0 5-4 5-9 0-6-5-7-7-5zm0 0c0-2 1-4 3-4-.2 2-1.2 3.5-3 4z',
+cup:'M4 8h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6zm13 1h1.5a2.5 2.5 0 0 1 0 5H17v-2h1.5a.5.5 0 0 0 0-1H17zM3 20h16v2H3z',
+heart:'M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z',
+pin:'M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7zm0 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z'};
+const ic=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[n]}"/></svg>`;
+const av=(c,c2)=>`<svg class="av" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="${c2}"/><circle cx="32" cy="25" r="11" fill="${c}"/><path d="M12 56c2-12 10-18 20-18s18 6 20 18a32 32 0 0 1-40 0z" fill="${c}"/></svg>`;
+const D=(i,s=.08,o=0)=>`style="--d:${(o+i*s).toFixed(2)}s"`;
+
+const BRAIN=`<svg viewBox="0 0 200 170" role="img" aria-label="Cerebro">
+<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDE3E9"/><stop offset="1" stop-color="#EFA3B1"/></linearGradient>
+<linearGradient id="g2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4B3C0"/><stop offset="1" stop-color="#C9707F"/></linearGradient></defs>
+<ellipse cx="100" cy="160" rx="62" ry="7" fill="#B9606F" opacity=".14"/>
+<g><path d="M98 16C84 4 58 6 48 22C30 20 13 34 15 53C3 63 3 86 15 97C9 115 22 133 41 135C47 153 71 161 87 151C92 156 98 155 98 149Z" fill="url(#g1)"/>
+<g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"><path d="M44 40c12-6 22 4 32-2"/><path d="M24 70c14 4 18-10 34-5s14 13 28 8"/><path d="M30 104c12-8 26 0 34-10"/><path d="M74 26c3 10-4 18 6 28"/><path d="M58 130c6-10 18-11 26-4"/><path d="M84 92c-8 4-8 14 0 20"/></g></g>
+<g transform="translate(200 0) scale(-1 1)"><path d="M98 16C84 4 58 6 48 22C30 20 13 34 15 53C3 63 3 86 15 97C9 115 22 133 41 135C47 153 71 161 87 151C92 156 98 155 98 149Z" fill="url(#g2)"/>
+<g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"><path d="M44 40c12-6 22 4 32-2"/><path d="M24 70c14 4 18-10 34-5s14 13 28 8"/><path d="M30 104c12-8 26 0 34-10"/><path d="M74 26c3 10-4 18 6 28"/><path d="M58 130c6-10 18-11 26-4"/><path d="M84 92c-8 4-8 14 0 20"/></g></g>
+</svg>`;
+
+const PR={alta:['pr-alta','Prioridad alta'],media:['pr-media','Prioridad media'],sost:['pr-sost','Se sostiene'],base:['pr-base','La base'],baja:['pr-baja','Plan B, prioridad baja']};
+const MES=['Ene','Feb','Mar','Abr','May','Jun','Jul'];
+
+/* ---------- escenas visuales ---------- */
+const SC={
+vision:()=>{
+  const st=[['Hoy','2 retos + pauta','USD 8 a 12 mil por mes',28],['+ Instagram','30 a 40 reels por mes','',42],['+ YouTube','3 a 4 videos por mes','',56],['+ Ticket alto','USD 500 a 1.000','',72],['+ Presencial','masterclass en mayo','',86],['Referente nº 1','fitness y feminidad','',100]];
+  return `<p class="kick up">de dos retos a una marca</p>
+  <div class="stairs">${st.map(([a,b,c,h],i)=>`<div class="${i===5?'last':''}"><div class="col gy" style="--h:${h}%;--d:${.2+i*.18}s"><b>${a}</b><span>${b}</span>${c?`<span>${c}</span>`:''}</div></div>`).join('')}</div>
+  <div class="grid2s">${[['La marca','fitness + feminidad + estilo de vida'],['Los canales','Instagram con más volumen y YouTube'],['El negocio','ticket alto y eventos presenciales']].map(([a,b],i)=>`<div class="scard up" ${D(i,.12,1.3)}><span class="cap">${a}</span><p>${b}</p></div>`).join('')}</div>`;
+},
+personaje:()=>{
+  const S=[['Roca','Desde los 15 trabaja para ayudar en casa: recepcionista, lavadero, niñera.'],['2020','Se recibe de profesora de funcional y ritmos latinos.'],['2022 a 2023','Se va a Buenos Aires con una valija y plata para 3 semanas.'],['El reto','Arma un reto de glúteos para ella misma: nace el Club F.E.M.E.N.A.'],['Hoy','97.000 seguidoras y compitió en fisicoculturismo.']];
+  return `<p class="kick up">la que llegó sola</p>
+  <svg class="scene trip" viewBox="0 0 600 260" aria-hidden="true">
+   <path d="M50 215C170 240 170 120 280 140S430 50 550 55" fill="none" stroke="#E59AA7" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/>
+   <path id="trip" d="M50 215C170 240 170 120 280 140S430 50 550 55" fill="none" stroke="#B9606F" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" from="1" to="0" dur="4s" fill="freeze" begin="indefinite" id="tripA"/></path>
+   <g id="stops"></g>
+   <text x="40" y="252" font-size="22">Roca</text><text x="560" y="30" font-size="22" text-anchor="end">Buenos Aires</text>
+   <g id="bag"><rect x="0" y="8" width="28" height="22" rx="5" fill="#4A2232"/><rect x="9" y="2" width="10" height="8" rx="3" fill="none" stroke="#4A2232" stroke-width="3"/><rect x="0" y="16" width="28" height="3" fill="#E59AA7"/></g>
+  </svg>
+  <div class="tlist">${S.map(([a,b],i)=>`<div class="up" ${D(i,.7,.3)}><b>${i+1}</b><span><strong>${a}.</strong> ${b}</span></div>`).join('')}</div>
+  <div><span class="cap">Sus seis arquetipos</span><div class="chips" style="margin-top:8px">${['La pionera','La sobreviviente','La mentora','La apasionada','La disruptora · su diferenciador','La vulnerable auténtica'].map((c,i)=>`<span class="chip pp ${i===4?'hot':''}" ${D(i,.1,3.6)}>${c}</span>`).join('')}</div></div>`;
+},
+marca:()=>{
+  const P=[['dumb','Entrenamiento',0],['apple','Alimentación',0],['flower','Feminidad',1],['cup','Estilo de vida',1],['bag','Historia personal',0]];
+  return `<p class="kick up">un pilar nuevo, no un reemplazo</p>
+  <div class="eq">${['Fitness','+','Feminidad','+','Estilo de vida'].map((t,i)=>t==='+'?`<span class="pp" ${D(i,.15)}>+</span>`:`<span class="t pp ${i?'n':''}" ${D(i,.15)}>${t}</span>`).join('')}</div>
+  <div class="temple">
+   <div class="roof up" style="--d:.9s">Tizi 2027: fitness y feminidad</div>
+   <div class="pillars">${P.map(([n,t,nw],i)=>`<div class="pillar gy ${nw?'n':''}" ${D(i,.12,.3)}>${nw?'<span class="new">nuevo</span>':''}${ic(n)}<span>${t}</span></div>`).join('')}</div>
+   <div class="base up" style="--d:1.1s">El entrenamiento sigue en el centro</div>
+  </div>`;
+},
+audiencia:()=>`<p class="kick up">una que sigue, otra que se suma</p>
+  <div class="grid2s">
+   <div class="scard persona up" style="--d:.1s"><div class="hd">${av('#E59AA7','#FCE3E9')}<div><b>La que ya está</b><span class="note" style="margin:0">24 a 38 años · provincia chica o AMBA</span></div></div>
+    <span class="note" style="margin:0">Poder de compra</span><div class="meter"><i class="gx" style="width:30%;--d:.6s"></i></div>
+    <span class="prod">Ebooks de AR$ 18.000 y 19.000</span></div>
+   <div class="scard persona up" style="--d:.35s"><div class="hd">${av('#B9606F','#F7C6D0')}<div><b>La que se suma</b><span class="note" style="margin:0;display:flex;gap:6px;align-items:center">Más grande · edad a definir <span class="q">?</span></span></div></div>
+    <span class="note" style="margin:0">Poder de compra</span><div class="meter"><i class="gx" style="width:88%;--d:.9s"></i></div>
+    <span class="prod">Ticket alto de USD 500 a 1.000 y presenciales</span></div>
+  </div>
+  <p class="quote up" style="--d:1.2s">“Que su cuerpo cambie, pero sobre todo sentirse acompañada y vista, no juzgada.”</p>
+  <div><span class="cap">Lo que nos dicen</span><div class="bub" style="margin-top:8px">${['“no tengo genética”','“no soy constante”','“ya probé de todo”','“sola no puedo”'].map((t,i)=>`<span ${D(i,.15,1.5)}>${t}</span>`).join('')}</div></div>`,
+instagram:()=>{
+  let cells='',n=0;const two=new Set([2,5,8,11,14,17,20,23,26,29]);
+  for(let d=1;d<=30;d++){let r='';const k=two.has(d)?2:1;for(let j=0;j<k;j++){r+=`<i class="pp ${n%2?'s':'v'}" style="--d:${(.3+n*.05).toFixed(2)}s"></i>`;n++}cells+=`<div class="day"><small>${d}</small><div class="rl">${r}</div></div>`}
+  const pad='<div></div>'.repeat(2);
+  return `<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap"><p class="kick up">un mes de reels, grabado en bloque</p><div style="text-align:right"><div class="cnt" data-count="40">40</div><span class="note" style="margin:0">reels por mes, mitad y mitad</span></div></div>
+  <div class="cal">${['L','M','M','J','V','S','D'].map(x=>`<span class="dh">${x}</span>`).join('')}${pad}${cells}</div>
+  <div class="legend" style="margin-top:0"><span><i style="background:#B9606F"></i>Valor</span><span><i style="background:#F2A9B7"></i>Venta</span></div>
+  <div class="flow">${['Mateo arma guiones y plan del mes','Tizi graba todo junto en jornadas fijas','Cada video de YouTube se recorta en 3 o 4 reels','Los reels de venta se graban en la misma jornada','Edición y publicación según calendario'].map((t,i)=>`<div class="up lit" style="--d:${(2.4+i*.15).toFixed(2)}s;--l:${i}s"><b>${i+1}</b>${t}</div>`).join('')}</div>`;
+},
+youtube:()=>`<p class="kick up">un video largo alimenta todo</p>
+  <div class="player up"><span class="pb">${ic('play')}</span><span class="tt">Quién es Tizi: mi historia</span><span class="bar"><i></i></span></div>
+  <p class="split up" style="--d:.6s">se recorta en 3 o 4 reels de valor ↓</p>
+  <div class="reels">${[0,1,2,3].map(i=>`<div class="reel" ${D(i,.15,.8)}>${ic('play')}</div>`).join('')}</div>
+  <div class="scard up" style="--d:1.5s"><span class="cap">Videos por mes</span><div class="ytm" style="margin-top:8px">${[['Enero','',3,'2 o 3 grabados'],['Febrero',2,0,'sale el canal'],['Marzo',3,0,''],['Abr a jul',4,0,'3 a 4']].map(([m,p,r,t])=>`<b>${m}</b><span class="ps">${'<i>▶</i>'.repeat(p||0)}${'<i class="r">▶</i>'.repeat(r)}<span class="note" style="margin:0 0 0 4px">${t}</span></span>`).join('')}</div></div>`,
+ticket:()=>{
+  const R=[['Encuesta','Ene'],['Definir','Feb'],['Lista de espera','Mar'],['Camada 1','Abr',1],['Entrega','May'],['Ajustes','Jun'],['Camada 2','Jul',1]];
+  return `<p class="kick up">una alumna vale como 33 a 66 retos</p>
+  <div class="price">${[['Guía de Definición','US$ 15',1.5],['Ticket alto','US$ 500',50],['Ticket alto','US$ 1.000',100,1]].map(([a,b,w,d],i)=>`<div class="up" ${D(i,.15)}><div class="lab"><span>${a}</span><b>${b}</b></div><div class="ptrack"><i class="gx ${d?'dash':''}" style="width:${w}%;--d:${.3+i*.25}s"></i></div></div>`).join('')}</div>
+  <div class="scard up" style="--d:.9s"><span class="cap">El camino</span><div class="road"><span class="mk">${ic('heart')}</span>${R.map(([a,m,k])=>`<div class="st ${k?'k':''}"><b>${m}</b>${a}</div>`).join('')}</div></div>
+  <div class="scard up" style="--d:1.2s"><span class="cap">15 a 30 cupos por camada</span><div class="seats" style="margin-top:10px">${Array.from({length:30},(_,i)=>`<i class="pp ${i>=15?'o':''}" ${D(i,.04,1.4)}></i>`).join('')}</div><p class="note">Cobro único o en pocas cuotas, sin débito mensual.</p></div>`;
+},
+presencial:()=>{
+  let seats='',n=0;
+  for(let r=0;r<4;r++){const R=110+r*36,c=9+r*2;for(let j=0;j<c;j++){const a=(28+j*(124/(c-1)))*Math.PI/180;seats+=`<circle class="seat" cx="${(300+R*Math.cos(a)).toFixed(1)}" cy="${(30+R*Math.sin(a)).toFixed(1)}" r="10" fill="${n%3?'#E59AA7':'#B9606F'}" style="--d:${(.4+n*.03).toFixed(2)}s"/>`;n++}}
+  return `<p class="kick up">Tizi, en vivo, con su comunidad</p>
+  <svg class="scene" viewBox="0 0 600 270" aria-hidden="true"><defs><linearGradient id="sp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+   <polygon class="spot" points="270,40 330,40 420,230 180,230" fill="url(#sp)"/>
+   <rect x="225" y="8" width="150" height="44" rx="12" fill="#4A2232"/><text x="300" y="38" text-anchor="middle" font-family="League Spartan" font-weight="700" font-size="20" fill="#fff">Masterclass</text>
+   ${seats}</svg>
+  <div class="road" style="padding-top:0">${[['Mar','se anuncia la fecha'],['May','primera masterclass',1],['Jun','se decide la segunda']].map(([m,t,k])=>`<div class="st ${k?'k':''}" style="width:30%"><b>${m}</b>${t}</div>`).join('')}</div>
+  <div class="qs">${['Ciudad','Precio','Cupo'].map((t,i)=>`<span class="pp" ${D(i,.12,1.4)}><span class="q">?</span>${t}</span>`).join('')}</div>`;
+},
+ebooks:()=>{
+  const L=[['Anuncio en Meta Ads',380],['Tienda',300],['Compra del reto',220],['+ Recetario',150]];
+  return `<p class="kick up">la caja que paga todo lo demás</p>
+  <div class="grid2s" style="align-items:center">
+  <svg class="scene" viewBox="0 0 400 320" aria-hidden="true">${L.map(([t,w],i)=>{const w2=L[i+1]?L[i+1][1]:w-50,y=i*80;return `<g class="up" style="--d:${i*.15}s"><path d="M${200-w/2} ${y}H${200+w/2}L${200+w2/2} ${y+70}H${200-w2/2}Z" fill="${['#FCE3E9','#F7C6D0','#E59AA7','#B9606F'][i]}"/><text x="200" y="${y+42}" text-anchor="middle" font-family="League Spartan" font-weight="700" font-size="${i<3?20:18}" fill="${i>1?'#fff':'#4A2232'}">${t}</text></g>`}).join('')}
+   ${[0,1,2,3,4,5,6,7].map(i=>`<circle class="drop" cx="${185+(i*7)%30}" cy="6" r="5" fill="#4A2232" style="--d:${(i*.4).toFixed(1)}s"/>`).join('')}</svg>
+  <div class="scard up" style="--d:.6s"><span class="cap">Costo por compra en Argentina</span>
+   <div style="position:relative;margin-top:14px"><div class="gauge"><i style="width:61%;background:#F7C6D0"></i><i style="width:18%;background:repeating-linear-gradient(-45deg,#F7C6D0 0 7px,#fff 7px 14px)"></i><i style="width:21%;background:#8C4A5E"></i></div><span class="cpa"></span></div>
+   <div class="gl"><span style="left:30%">rentable</span><span style="left:61%"><b>US$ 8,60</b></span><span style="left:83%">con upsell<br><b>11,10</b></span></div>
+   <p class="note">Si un anuncio pasa los US$ 8,60, se avisa para apagarlo.</p></div>
+  </div>
+  <div class="pcards">${[['Glúteos en 4 semanas','Reto en ebook','AR$ 18.000'],['Guía de Definición','Web app: entrenar, comer, cardio, extra','AR$ 19.000'],['Recetario','El upsell de los dos','AR$ 5.000']].map(([a,b,c],i)=>`<div class="up" ${D(i,.12,1)}><b>${a}</b>${b}<span class="pr">${c}</span></div>`).join('')}</div>`;
+},
+comunidad:()=>`<p class="kick up">en pausa, no descartado</p>
+  <div class="pausebig">${ic('pause')}</div>
+  <div class="scard up" style="--d:.3s"><span class="cap">Club F.E.M.E.N.A.</span><p>La membresía mensual no funcionó por los pagos recurrentes con este público. Hoy queda como nombre de comunidad y marca.</p></div>
+  <div class="strip">${MES.map((m,i)=>`<span class="pp ${i===6?'k':''}" ${D(i,.08,.6)}>${m}</span>`).join('')}</div>
+  <p class="note" style="text-align:center;margin:0">Se vuelve a evaluar en el balance de julio.</p>`
+};
+
+/* ---------- datos ---------- */
+const VISION={id:'vision',t:'La visión 2027',ic:'brain',pr:'base',when:'Enero a julio',
+lead:'Que Tizi pase de “la entrenadora que vende dos retos” a ser la referente número 1 de fitness y feminidad para mujeres en Argentina.',
+blocks:[['Punto de partida',['Facturación de USD 8.000 a 12.000 por mes (diciembre apunta a 10.000).','Unas 97.000 seguidoras en Instagram.','YouTube, ticket alto y presenciales: todavía no existen.']],
+['El punto débil de hoy',['La dependencia: si la pauta se encarece o un reto se agota, la facturación cae.']]],
+falta:['Meta de facturación del semestre.']};
+
+const B=[
+{id:'personaje',t:'Quién es Tizi',s:'Historia y personaje',ic:'bag',pr:'base',when:'Atraviesa todo',
+lead:'Entrenadora de Roca que llegó sola a Buenos Aires con una valija y convirtió el dolor en estructura. Acompaña en vez de juzgar, porque pasó por lo mismo que sus alumnas.',
+blocks:[['Contra qué se posiciona',['La perfección, las poses y la positividad tóxica.','Prometer “el cuerpo que soñás”, las dietas restrictivas y la culpa por comer.','Rutinas largas que terminan en lesión y la venta agresiva.','La idea de que no ver resultados es culpa de la genética o de la voluntad.']],
+['Cómo habla',['Primera persona, desde lo vivido, en argentino coloquial.','Nombra el dolor sin romantizarlo y reconoce sus propios errores.','“re”, “loco”, “nena”, “changa”, “valija”, “acompañada”.']]],
+falta:['Actualizar la página del personaje: seguidoras (dice 93.000 y 83.000; el dato real es 97.000), audiencia ampliada y pilares nuevos.']},
+{id:'marca',t:'Giro de marca',s:'Fitness + feminidad',ic:'flower',pr:'alta',when:'Arranca en enero',
+lead:'Sigue el fitness, pero se suma la feminidad y el estilo de vida aspiracional: que la mujer conecte consigo misma, mujer independiente.',
+blocks:[['Los pilares',['Entrenamiento: glúteos, definición, técnica.','Alimentación: recetas y cómo comer sin sufrir.','Feminidad: conectar con una misma, autoestima, energía.','Estilo de vida: su día a día, mujer independiente, lo aspiracional.','Historia personal: quién es, de dónde viene, la competencia.']],
+['El riesgo',['Que confunda a la audiencia fitness. Por eso entra como pilar nuevo y el entrenamiento sigue en el centro.']]],
+falta:['¿Tizi se suma al giro fitness + feminidad?','¿Qué quiere mostrar de su vida y qué no?']},
+{id:'audiencia',t:'Audiencia',s:'Se suma la mujer más grande',ic:'people',pr:'alta',when:'Desde enero',
+lead:'No se abandona a la chica joven: sigue siendo el público de los ebooks. Se suma un segundo perfil con poder de compra.',
+blocks:[['Hoy',['Trabajan, se autogestionan y tienen poca ayuda económica.','Autoexigentes, con una relación complicada con la comida o el espejo.','Buscan identificación más que inspiración.']],
+['Lo que corregimos',['Cerrarse solo en la mujer joven fue un error: la de 18 a 20 conecta, pero no tiene USD 500 para pagar.','La mujer más grande es la candidata natural al ticket alto y a los presenciales.']]],
+falta:['Rango de edad exacto del segundo perfil.','Sus dolores propios y cómo adaptar el contenido.']},
+{id:'instagram',t:'Instagram',s:'30 a 40 reels por mes',ic:'phone',pr:'alta',when:'Arranca en enero',
+lead:'Mitad de valor puro, mitad de venta. Ese volumen solo es posible si Tizi graba en bloque y cada video largo se recorta en varios reels.',
+blocks:[['Ritmo',['Enero 20 reels, febrero 30, de marzo en adelante 30 a 40.','Volumen completo en marzo o abril, no en enero.']]],
+falta:['Días y horarios fijos de grabación desde enero.','Quién edita los reels.']},
+{id:'youtube',t:'YouTube',s:'Canal nuevo y prioritario',ic:'play',pr:'alta',when:'Se graba en enero, sale en febrero',
+lead:'3 a 4 videos por mes, empezando por quién es Tizi y su historia. Cada video alimenta además 3 o 4 reels.',
+blocks:[['Cómo lo medimos',['Por constancia y suscriptoras en el semestre, no por ventas: no se espera venta directa todavía.']]],
+falta:['Tema y enfoque del canal.','Quién edita los videos.']},
+{id:'ticket',t:'Ticket alto',s:'Programa de USD 500 a 1.000',ic:'gem',pr:'alta',when:'Se define ene a feb, se vende en abril',
+lead:'El producto que suma más valor por clienta y apunta a la mujer con poder de compra. Dos camadas en el semestre: abril y julio.',
+blocks:[['Para no repetir lo del Club',['Cobro único o en pocas cuotas, sin débito mensual.','Lista de espera antes de armar el programa.','Encuesta a la comunidad en enero sobre qué programa pagarían.']]],
+falta:['Formato: grupal, uno a uno o mixto.','Precio: USD 500 o USD 1.000.','Cupos: a cuántas chicas puede acompañar bien Tizi.']},
+{id:'presencial',t:'Presenciales',s:'Masterclass con su comunidad',ic:'mic',pr:'media',when:'Primera fecha en mayo',
+lead:'Una masterclass presencial con su comunidad. Es más marca que caja, y todo el evento se convierte en contenido: antes, durante y después.',
+blocks:[['Para qué sirve',['Cercanía con la comunidad y prueba social.','Testimonios y contenido para junio.']]],
+falta:['Ciudad y mes de la primera masterclass.','Precio y cupo.']},
+{id:'ebooks',t:'Ebooks y pauta',s:'El motor que paga todo',ic:'cart',pr:'sost',when:'Todo el semestre',
+lead:'Los dos retos de ticket bajo con su recetario siguen siendo la caja del semestre, vendidos con Meta Ads hacia las tiendas.',
+blocks:[['Las reglas',['Enero es el mes fuerte de “arranco el año”: ebooks y pauta a full.','Se espera que el contenido orgánico baje el costo por compra.']]],
+falta:['Aplicar el público de compradoras de Definición en las campañas.','Tiendas: Chile sin países asignados en Definición internacional y precio distinto en Uruguay.']},
+{id:'comunidad',t:'Comunidad mensual',s:'Plan B, en espera',ic:'pause',pr:'baja',when:'Se reevalúa en julio',
+lead:'No es prioridad este semestre. Queda como alternativa si en julio el negocio lo pide.',
+blocks:[],falta:[]}
+];
+
+const PC={alta:'#B9606F',media:'#E59AA7',sost:'#8C4A5E',base:'#F2A9B7',baja:'#E59AA7'};
+const map=document.getElementById('map'),wires=document.getElementById('wires');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let sel=null,curves=[],first=true,cur=-1,lastFocus=null;
+
+const brain=document.createElement('button');
+brain.className='brain';brain.setAttribute('aria-label','Abrir la visión 2027');
+brain.innerHTML='<span class="ring"></span><span class="ring"></span>'+BRAIN+'<span class="lbl">Tizi 2027</span>';
+map.appendChild(brain);
+brain.onclick=()=>open(-1,brain);
+
+const nodes=B.map((b,i)=>{
+  const n=document.createElement('button');
+  n.className='node '+b.pr;n.id='n-'+b.id;n.style.animationDelay=(.3+i*.08)+'s';
+  n.innerHTML=`<span style="animation-delay:${-i*.7}s"><span class="ico" style="background:${PC[b.pr]}">${ic(b.ic)}</span><span><b>${b.t}</b><i>${b.s}</i></span></span>`;
+  n.onclick=()=>open(i,n);
+  map.appendChild(n);return n;
+});
+
+function layout(){
+  const W=map.clientWidth,narrow=W<640;let H,cx,cy,br,nw,pos=[];
+  if(!narrow){
+    H=Math.round(Math.max(580,Math.min(680,W*.6)));cx=W/2;cy=H/2;br=W<900?68:82;nw=Math.min(200,W*.21);
+    const rx=W/2-nw/2-14,ry=H/2-44;
+    B.forEach((b,i)=>{const a=-Math.PI/2+i*2*Math.PI/B.length;pos.push([cx+rx*Math.cos(a),cy+ry*Math.sin(a)])});
+  }else{
+    br=56;cx=W/2;cy=br+14;nw=(W-10)/2;const y0=cy+br+96;
+    B.forEach((b,i)=>{const c=i%2,r=Math.floor(i/2);pos.push([nw/2+c*(nw+10),y0+r*88])});
+    H=y0+Math.floor((B.length-1)/2)*88+48;
+  }
+  map.style.height=H+'px';
+  brain.style.left=cx+'px';brain.style.top=cy+'px';brain.style.width=br*2+'px';
+  wires.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  curves=[];let s='';
+  pos.forEach(([x,y],i)=>{
+    nodes[i].style.left=x+'px';nodes[i].style.top=y+'px';nodes[i].style.width=nw+'px';
+    const mx=(cx+x)/2,my=(cy+y)/2,dx=x-cx,dy=y-cy,k=(i%2?.22:-.22);
+    const qx=mx-dy*k,qy=my+dx*k;curves.push([cx,cy,qx,qy,x,y]);
+    s+=`<path class="ln ${B[i].pr} ${sel===i?'on':''}" id="l${i}" pathLength="1" style="animation-delay:${.15+i*.08}s" d="M${cx} ${cy}Q${qx} ${qy} ${x} ${y}"/>`;
+  });
+  s+=B.map((b,i)=>`<circle class="pulse" r="${b.pr==='baja'?0:4}" id="p${i}"/>`).join('');
+  wires.innerHTML=s;
+  if(!first)wires.classList.add('static');first=false;
+}
+const ro=new ResizeObserver(layout);ro.observe(map);
+
+function tick(now){
+  curves.forEach((c,i)=>{
+    const p=document.getElementById('p'+i);if(!p)return;
+    const t=((now/2600)+i*.37)%1,u=1-t;
+    p.setAttribute('cx',u*u*c[0]+2*u*t*c[2]+t*t*c[4]);
+    p.setAttribute('cy',u*u*c[1]+2*u*t*c[3]+t*t*c[5]);
+    p.setAttribute('opacity',.9*Math.sin(Math.PI*t));
+  });
+  requestAnimationFrame(tick);
+}
+if(!reduce)requestAnimationFrame(tick);
+
+/* ---------- modal ---------- */
+const ov=document.getElementById('ov'),dlg=document.getElementById('dlg'),sv=document.getElementById('sv'),tx=document.getElementById('tx');
+function fill(i){
+  cur=i;const d=i<0?VISION:B[i];const [cls,lab]=PR[d.pr];
+  sv.innerHTML=SC[d.id]();
+  tx.innerHTML=`<div class="ttl"><span class="ico" style="background:${PC[d.pr]}">${ic(d.ic)}</span><h3 class="big" id="dt">${d.t}</h3></div>
+  <div class="meta"><span class="pill"><span class="dot ${cls}"></span>${lab}</span><span class="pill">${d.when}</span></div>
+  <p class="lead">${d.lead}</p>
+  ${d.blocks.map(([h,l])=>`<h4>${h}</h4><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('')}
+  ${d.falta.length?`<div class="falta"><h4>Falta definir</h4><ul>${d.falta.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}`;
+  dlg.scrollTop=0;tx.scrollTop=0;
+  nodes.forEach((n,j)=>n.classList.toggle('on',j===i));
+  document.querySelectorAll('.ln').forEach((l,j)=>l.classList.toggle('on',j===i));sel=i;
+  after(d.id);
+}
+function after(id){
+  const c=sv.querySelector('[data-count]');
+  if(c&&!reduce){const to=+c.dataset.count,t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/2400);c.textContent=Math.round(to*k);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+  if(id==='personaje'){
+    const p=sv.querySelector('#trip'),g=sv.querySelector('#stops'),bag=sv.querySelector('#bag'),L=p.getTotalLength();
+    g.innerHTML=[0,.25,.5,.75,1].map((f,i)=>{const q=p.getPointAtLength(L*f);return `<g class="pp" style="--d:${(.3+i*.7).toFixed(1)}s;transform-box:fill-box;transform-origin:center"><circle cx="${q.x}" cy="${q.y}" r="15" fill="#fff" stroke="#B9606F" stroke-width="3"/><text x="${q.x}" y="${q.y+6}" text-anchor="middle" font-size="16">${i+1}</text></g>`}).join('');
+    const end=p.getPointAtLength(L);
+    if(reduce){p.setAttribute('stroke-dashoffset','0');bag.setAttribute('transform',`translate(${end.x-14} ${end.y-40})`);return}
+    sv.querySelector('#tripA').beginElement();
+    const t0=performance.now();
+    const f=now=>{const k=Math.min(1,(now-t0)/4000),e=k<.5?2*k*k:1-((-2*k+2)**2)/2,q=p.getPointAtLength(L*k);bag.setAttribute('transform',`translate(${q.x-14} ${q.y-40})`);if(k<1&&!ov.hidden&&cur===B.findIndex(b=>b.id==='personaje'))requestAnimationFrame(f)};
+    requestAnimationFrame(f);
+  }
+}
+function open(i,from){
+  lastFocus=from||document.activeElement;
+  ov.hidden=false;document.body.classList.add('lock');
+  fill(i);
+  if(from){const r=from.getBoundingClientRect(),q=dlg.getBoundingClientRect();dlg.style.transformOrigin=`${r.left+r.width/2-q.left}px ${r.top+r.height/2-q.top}px`}
+  ov.classList.remove('show');void ov.offsetWidth;ov.classList.add('show');
+  document.getElementById('close').focus();
+}
+function close(){
+  ov.hidden=true;ov.classList.remove('show');document.body.classList.remove('lock');
+  nodes.forEach(n=>n.classList.remove('on'));document.querySelectorAll('.ln').forEach(l=>l.classList.remove('on'));sel=null;
+  if(lastFocus)lastFocus.focus();
+}
+function step(k){let n=cur+k;if(n<-1)n=B.length-1;if(n>=B.length)n=-1;fill(n);sv.classList.remove('up');void sv.offsetWidth;sv.classList.add('up')}
+document.getElementById('close').onclick=close;
+document.getElementById('prev').onclick=()=>step(-1);
+document.getElementById('next').onclick=()=>step(1);
+ov.addEventListener('click',e=>{if(e.target===ov)close()});
+document.addEventListener('keydown',e=>{
+  if(ov.hidden)return;
+  if(e.key==='Escape')close();
+  else if(e.key==='ArrowRight')step(1);
+  else if(e.key==='ArrowLeft')step(-1);
+  else if(e.key==='Tab'){const f=[...dlg.querySelectorAll('button')];if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&document.activeElement===f[f.length-1]){e.preventDefault();f[0].focus()}}
+});
+
+/* ---------- hoy vs 2027 ---------- */
+const SH=[['Facturación','USD 8.000 a 12.000 por mes','USD 71.000 a 114.000 en el semestre (supuesto)'],
+['Productos','Dos retos de ticket bajo + recetario','Se suma un programa de USD 500 a 1.000'],
+['Motor de ventas','Meta Ads hacia la tienda','Pauta + orgánico + YouTube'],
+['Instagram','Unas 97.000 seguidoras','30 a 40 reels por mes, grabados en bloque'],
+['YouTube','Sin estrategia ni videos','3 a 4 videos por mes'],
+['Presenciales','No existen','Masterclass con su comunidad en mayo'],
+['Marca','Fitness','Fitness + feminidad + estilo de vida']];
+document.getElementById('shift').innerHTML=SH.map(([k,a,b])=>`<div class="row"><span class="k">${k}</span><span class="a">${a}</span><span class="arrow"></span><span class="b">${b}</span></div>`).join('');
+
+/* ---------- meses ---------- */
+const M=[
+['Enero','Armar las bases','Definir pilares y el giro a feminidad. Primeras jornadas de grabación. 20 reels. Estrategia de YouTube y grabación de los primeros 2 o 3 videos.','Ebooks y pauta a full: es el mes fuerte de “arranco el año”. Encuesta a la comunidad sobre qué programa pagarían.','Sistema de grabación funcionando y primeros videos de YouTube grabados',10,10,0,3],
+['Febrero','Lanzar YouTube','Sale el canal con el video de su historia. 2 videos y 30 reels.','Definir el ticket alto: formato, precio, cupos y forma de cobro.','Canal de YouTube publicado y oferta de ticket alto definida',15,15,2,0],
+['Marzo','Subir el volumen y calentar','3 videos y 30 a 40 reels. Contenido que prepara el terreno del programa.','Lista de espera del ticket alto abierta. Se anuncia la fecha de la masterclass presencial.','Lista de espera con interesadas reales',20,15,3,0],
+['Abril','Vender el ticket alto','3 a 4 videos. Reels de venta enfocados en el programa.','Lanzamiento de la primera camada, con cupos limitados.','Primera camada vendida',20,20,4,0],
+['Mayo','Primer presencial','Todo el contenido del evento: antes, durante y después.','Primera masterclass presencial. Entrega del programa a la primera camada.','Masterclass hecha',20,20,4,0],
+['Junio','Juntar pruebas','Testimonios y resultados de la camada y del evento convertidos en contenido.','Ajustar el programa con lo aprendido. Decidir segunda fecha presencial.','Casos de éxito publicados',20,20,4,0],
+['Julio','Segunda vuelta y balance','Se sostiene el ritmo completo.','Segunda camada del ticket alto. Balance del semestre y plan de agosto a diciembre. Se reevalúa la comunidad mensual.','Segunda camada vendida y plan del segundo semestre',20,20,4,0]];
+const VL=['10 + 10','15 + 15','15 a 20 + 15','15 a 20 + 15 a 20','15 a 20 + 15 a 20','15 a 20 + 15 a 20','15 a 20 + 15 a 20'];
+const mEl=document.getElementById('months'),dEl=document.getElementById('mdet');
+mEl.innerHTML=M.map((m,i)=>`<button class="mo" role="tab" id="mo${i}" aria-selected="false"><b>${m[0]}</b><span>${m[1]}</span></button>`).join('');
+function month(i){
+  const m=M[i];
+  [...mEl.children].forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i)});
+  dEl.innerHTML=`<div class="up"><h4>Foco</h4><h3>${m[1]}</h3></div><div class="up" style="--d:.06s"><h4>Contenido y marca</h4><p>${m[2]}</p></div><div class="up" style="--d:.12s"><h4>Negocio</h4><p>${m[3]}</p></div><div class="hito up" style="--d:.18s"><h4>Hito del mes</h4><p>${m[4]}</p></div>`;
+}
+[...mEl.children].forEach((b,i)=>b.onclick=()=>month(i));
+mEl.addEventListener('keydown',e=>{const i=[...mEl.children].findIndex(b=>b.classList.contains('on'));const n=e.key==='ArrowRight'?Math.min(6,i+1):e.key==='ArrowLeft'?Math.max(0,i-1):-1;if(n>=0){month(n);mEl.children[n].focus()}});
+month(0);
+document.getElementById('vol').innerHTML=M.map((m,i)=>`<div class="vr"><span class="m">${m[0].slice(0,3)}</span><div><div class="vbar"><i class="v gx" style="width:${m[5]/40*100}%;--d:${i*.1}s"></i><i class="s gx" style="width:${m[6]/40*100}%;--d:${i*.1+.15}s"></i></div><span class="note" style="margin:2px 0 0;display:block">${VL[i]} reels</span></div><span class="yt">${'<i></i>'.repeat(m[7])}${'<i class="r"></i>'.repeat(m[8])}</span></div>`).join('');
+
+/* ---------- proyección ---------- */
+const P=[['Ebooks y upsells','USD 56.000 a 84.000',56,84,'Se mantiene entre USD 8.000 y 12.000 por mes, 7 meses'],
+['Ticket alto','USD 15.000 a 30.000',15,30,'2 camadas (abril y julio) de 15 a 30 cupos a USD 500'],
+['Masterclass presencial','Sin estimar',0,0,'Precio y cupo a definir: es más marca que caja'],
+['YouTube','Sin estimar',0,0,'No se espera venta directa en el semestre'],
+['Total','USD 71.000 a 114.000',71,114,'']];
+document.getElementById('proj').innerHTML=P.map(([k,v,a,b,n],i)=>`<div><div class="lab"><b>${k}</b><span>${v}</span></div><div class="track ${i===4?'tot':''} ${b?'':'na'}"><i class="gx" style="left:${b?a/120*100:0}%;width:${b?(b-a)/120*100:100}%;--d:${i*.12}s"></i></div>${n?`<p class="note" style="margin-top:4px">${n}</p>`:''}</div>`).join('');
+
+/* ---------- riesgos ---------- */
+const R=[['Tizi se satura con tanto contenido','Subida gradual del volumen y grabación en bloque'],
+['El ticket alto choca con el mismo problema de pagos que el Club','Cobro único o en pocas cuotas, sin débito mensual, y lista de espera antes de armar el programa'],
+['YouTube tarda en dar resultado','Se mide por constancia y suscriptoras en el semestre, no por ventas'],
+['La edición se vuelve el cuello de botella','Definir quién edita antes de arrancar enero'],
+['El giro a feminidad confunde a la audiencia fitness','Se suma como pilar nuevo, no reemplaza el entrenamiento']];
+document.getElementById('risks').innerHTML=R.map(([a,b])=>`<div class="risk"><div>${a}</div><div>${b}</div></div>`).join('');
+
+/* ---------- decisiones ---------- */
+const DC=['¿Tizi se suma al giro fitness + feminidad? ¿Qué quiere mostrar de su vida y qué no?','Días y horarios fijos de grabación desde enero.','Quién edita los reels y los videos de YouTube.','Tema y enfoque del canal de YouTube.','Formato del ticket alto: programa grupal, acompañamiento uno a uno o mixto.','Precio del ticket alto: USD 500 o USD 1.000.','Ciudad y mes de la primera masterclass presencial.','Meta de facturación del semestre.'];
+const KEY='tizi2027-decisiones';let done=[];
+try{done=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+const dc=document.getElementById('decs');
+dc.innerHTML=DC.map((t,i)=>`<label class="dec"><input type="checkbox" id="d${i}" ${done.includes(i)?'checked':''}><span class="box"></span><span class="t">${t}</span></label>`).join('');
+function prog(){
+  done=DC.map((t,i)=>document.getElementById('d'+i).checked?i:-1).filter(i=>i>=0);
+  document.getElementById('pbar').style.width=done.length/DC.length*100+'%';
+  document.getElementById('ptxt').textContent=`${done.length} de ${DC.length} cerradas`;
+  try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}
+}
+dc.addEventListener('change',prog);prog();
+}
+</script>
+</body>
+</html>
